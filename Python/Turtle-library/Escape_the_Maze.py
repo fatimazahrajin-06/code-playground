@@ -2,6 +2,9 @@
 import random
 import turtle
 
+print("Escape the Maze")
+size = int(input("Enter the size of the maze : "))
+
 def build_Maze(gridsize) :
     TheGrid=[]
     for i in range(gridsize):
@@ -50,7 +53,7 @@ def find_neighbors(row, col, TheGrid):
 # screen
 screen = turtle.Screen()
 screen.title("Escape the Maze")
-screen.bgcolor("#FFF0F5")
+screen.bgcolor("black")
 screen.setup(width=700, height=700)
 screen.tracer(0)
 
@@ -72,15 +75,69 @@ def squere_draw(x, y,size):
     pen.penup()
 
 def draw_Maze(TheGrid, size):
-    start_x = -len(TheGrid[0]) * size / 2
+    start_x = -len(TheGrid[0]) * size / 2 
     start_y = len(TheGrid) * size / 2
+    
+    TheGrid[1][0] = 0
+    TheGrid[len(TheGrid)-2][len(TheGrid[0])-1] = 0
+    
     for i in range(len(TheGrid)):
         for j in range(len(TheGrid[i])):
             if TheGrid[i][j] == 1:
                 squere_draw(start_x + j*size, start_y - i*size, size)
 
-maze = build_Maze(31)
-draw_Maze(maze, 20) # 20px is the size of each square in the maze
+def draw_colou(x, y, size, color):
+    pen.up()
+    pen.goto(x, y)
+    pen.pendown()
+    pen.color(color)
+    pen.begin_fill()
+    for _ in range(4):
+        pen.forward(size)
+        pen.right(90)
+    pen.end_fill()
+    pen.penup()
+
+def find_open_neighbors(row, col, TheGrid):
+    neighbors = []
+    if row > 0 and TheGrid[row-1][col] == 0: # up
+        neighbors.append((row-1, col)) 
+    if row < len(TheGrid)-1 and TheGrid[row+1][col] == 0: # down
+        neighbors.append((row+1, col))
+    if col > 0 and TheGrid[row][col-1] == 0: # left
+        neighbors.append((row, col-1))
+    if col < len(TheGrid[0])-1 and TheGrid[row][col+1] == 0: # right
+        neighbors.append((row, col+1))
+    return neighbors
+
+def is_connected( TheGrid, start):
+    stack = [start]
+    visited = {start}
+    while stack:
+        current_cell = stack.pop()
+        row, col = current_cell
+        if TheGrid[row][col] == 0:
+            neighbors = find_open_neighbors(row, col, TheGrid)        # wst is_connected            
+            for neighbor in neighbors:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    stack.append(neighbor)
+    totale_cells = 0
+    for row in TheGrid:
+        for cell in row:
+            if cell == 0:
+                totale_cells += 1
+    print("visited:", len(visited), "| total:", totale_cells)
+    return totale_cells == len(visited)
+
+# Test
+
+#maze = build_Maze(size)
+#start = (1, 1)
+#End = (size - 2, size - 2)
+
+#draw_colou(start[1]*20 - len(maze[0])*10, len(maze)*10 - start[0]*20, 20, "#FF69B4") # Green for start
+#draw_colou(End[1]*20 - len(maze[0])*10, len(maze)*10 - End[0]*20, 20, "#C2185B") # Red for end
 
 screen.update()
 turtle.done()
