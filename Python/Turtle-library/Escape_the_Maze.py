@@ -52,7 +52,6 @@ def find_neighbors(row, col, TheGrid):
 
 # screen
 screen = turtle.Screen()
-screen.title("Escape the Maze")
 screen.bgcolor("black")
 screen.setup(width=700, height=700)
 screen.tracer(0)
@@ -66,15 +65,17 @@ pen.color("#6D2E5B")
 def squere_draw(x, y,size):
     pen.up()
     pen.goto(x, y)
+    pen.color("#6D2E5B")
     pen.pendown()
     pen.begin_fill()
+    pen.fillcolor("#6D2E5B")
     for _ in range(4):
         pen.forward(size)
         pen.right(90)
     pen.end_fill()
     pen.penup()
 
-def draw_Maze(TheGrid, size):
+def draw_Maze(TheGrid, size): 
     start_x = -len(TheGrid[0]) * size / 2 
     start_y = len(TheGrid) * size / 2
     
@@ -147,7 +148,8 @@ def move_player(player, TheGrid, size):
     End = (len(TheGrid) - 2, len(TheGrid[0]) - 2)
     
     def update_title():
-        screen.title(f"Steps : {counter}")
+        screen.title(f"Escape the Maze - Steps : {counter}")    
+    
     update_title()
     
     def check_win():
@@ -218,6 +220,25 @@ def move_player(player, TheGrid, size):
     screen.onkey(move_left, "Left")
     screen.onkey(move_right, "Right")
 
+def Restart():
+    global counter
+    screen.clearscreen()
+    screen.tracer(0)
+    counter = 0
+    screen.bgcolor("black")
+    screen.title("Escape the Maze - Steps : 0")
+    maze = build_Maze(sizeG)
+    draw_Maze(maze, 20)
+    start = (1, 1)
+    End = (sizeG - 2, sizeG - 2)
+    player = player_draw(start[1]*20 - len(maze[0])*10 + 10, len(maze)*10 - start[0]*20 - 10)
+    move_player(player, maze, 20)
+    draw_colou(start[1]*20 - len(maze[0])*10, len(maze)*10 - start[0]*20, 20, "#FF69B4") # Pink for start
+    draw_colou(End[1]*20 - len(maze[0])*10, len(maze)*10 - End[0]*20, 20, "#C2185B") # Red for end
+    screen.onkey(Restart, "r")
+    screen.listen()
+    screen.update()
+
 # Test
 maze = build_Maze(sizeG)
 draw_Maze(maze, 20)
@@ -225,8 +246,9 @@ start = (1, 1)
 End = (sizeG - 2, sizeG - 2)
 player = player_draw(start[1]*20 - len(maze[0])*10 + 10, len(maze)*10 - start[0]*20 - 10)
 move_player(player, maze, 20)
+Restart()
 
-draw_colou(start[1]*20 - len(maze[0])*10, len(maze)*10 - start[0]*20, 20, "#FF69B4") # Green for start
+draw_colou(start[1]*20 - len(maze[0])*10, len(maze)*10 - start[0]*20, 20, "#FF69B4") # Pink for start
 draw_colou(End[1]*20 - len(maze[0])*10, len(maze)*10 - End[0]*20, 20, "#C2185B") # Red for end
 
 screen.update()
