@@ -141,13 +141,13 @@ def player_draw(x, y):
     return player
 
 def move_player(player, TheGrid, size):
-    compteur = 0
+    counter = 0
     start_x = -len(TheGrid[0]) * size / 2  # Calculate the starting x-coordinate based on the grid size
     start_y = len(TheGrid) * size / 2
     End = (len(TheGrid) - 2, len(TheGrid[0]) - 2)
     
     def update_title():
-        screen.title(f"Steps : {compteur}")
+        screen.title(f"Steps : {counter}")
     update_title()
     
     def check_win():
@@ -159,55 +159,55 @@ def move_player(player, TheGrid, size):
         return False
     def win_check():
         if check_win():
-            player.write(f"You Win! in {compteur} steps", align="center", font=("Arial", 20, "bold"))
+            player.write(f"You Win! in {counter} steps", align="center", font=("Arial", 20, "bold"))
             screen.onkey(None, "Up")
             screen.onkey(None, "Down")
             screen.onkey(None, "Left")
             screen.onkey(None, "Right")
     def move_up():
-        nonlocal compteur
+        nonlocal counter
         x, y = player.position() # Method to get the current position of the turtle
         row = int((start_y - y) // size) # Calculate the row index based on the turtle's y-coordinate
         col = int((x - start_x) // size)
         if row > 0 and TheGrid[row-1][col] == 0:
             player.sety(y + size)
-            compteur += 1
+            counter += 1
             screen.update()
             update_title()
             win_check()
             
     def move_down():
-        nonlocal compteur
+        nonlocal counter
         x, y = player.position()
         row = int((start_y - y) // size) # start_y - y gives the distance from the top of the grid, dividing by size gives the row index
         col = int((x - start_x) // size)
         if row < len(TheGrid)-1 and TheGrid[row+1][col] == 0:
             player.sety(y - size)
-            compteur += 1
+            counter += 1
             screen.update()
             update_title()
             win_check()
             
     def move_left():
-        nonlocal compteur
+        nonlocal counter
         x, y = player.position()
         row = int((start_y - y) // size)
         col = int((x - start_x) // size)
         if col > 0 and TheGrid[row][col-1] == 0:
             player.setx(x - size)
-            compteur += 1
+            counter += 1
             screen.update()
             update_title()
             win_check()
             
     def move_right():
-        nonlocal compteur
+        nonlocal counter
         x, y = player.position()
         row = int((start_y - y) // size)
         col = int((x - start_x) // size)
         if col < len(TheGrid[0])-1 and TheGrid[row][col+1] == 0:
             player.setx(x + size)
-            compteur += 1
+            counter += 1
             screen.update()
             update_title()
             win_check()
