@@ -4,6 +4,7 @@ import turtle
 
 print("Escape the Maze")
 sizeG = int(input("Enter the size of the maze : "))
+best_score = None
 
 def build_Maze(gridsize) :
     TheGrid=[]
@@ -143,6 +144,7 @@ def player_draw(x, y):
 
 def move_player(player, TheGrid, size):
     counter = 0
+    global best_score
     start_x = -len(TheGrid[0]) * size / 2  # Calculate the starting x-coordinate based on the grid size
     start_y = len(TheGrid) * size / 2
     End = (len(TheGrid) - 2, len(TheGrid[0]) - 2)
@@ -161,7 +163,13 @@ def move_player(player, TheGrid, size):
         return False
     def win_check():
         if check_win():
+            global best_score
+            best_score = counter if best_score is None or counter < best_score else best_score
             player.write(f"You Win! in {counter} steps", align="center", font=("Arial", 20, "bold"))
+            x, y = player.position()
+            pen.penup()
+            pen.goto(x, y - 40)
+            pen.write(f"Best : {best_score} steps", align="center", font=("Arial", 16, "bold"))
             screen.onkey(None, "Up")
             screen.onkey(None, "Down")
             screen.onkey(None, "Left")
@@ -224,7 +232,6 @@ def Restart():
     global counter
     screen.clearscreen()
     screen.tracer(0)
-    counter = 0
     screen.bgcolor("black")
     screen.title("Escape the Maze - Steps : 0")
     maze = build_Maze(sizeG)
